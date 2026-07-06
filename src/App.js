@@ -2,7 +2,7 @@ import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { classifyGesture, GestureBuffer } from './gestureClassifier';
 import './App.css';
 
-const gestureBuffer = new GestureBuffer(18, 0.6, 0.5);
+const gestureBuffer = new GestureBuffer(30, 0.82, 0.75);
 
 // Guía del alfabeto dactilológico utilizado en Paraguay (LSPy).
 // Basado en la configuración de manos del alfabeto manual hispanoamericano,
@@ -10,38 +10,39 @@ const gestureBuffer = new GestureBuffer(18, 0.6, 0.5);
 // de Señas del Instituto Desarrollo (desarrollo.edu.py) presenta el abecedario
 // mediante videos sin descripciones escritas de cada postura.
 const LSP_GUIDE = {
-  A: 'Puño cerrado, pulgar al costado',
-  B: 'Cuatro dedos extendidos y juntos',
-  C: 'Mano curvada en forma de C',
-  D: 'Índice arriba, pulgar toca dedo medio',
-  E: 'Todos los dedos doblados hacia la palma',
-  F: 'Índice y pulgar forman círculo, resto extendido',
-  G: 'Índice apunta en horizontal',
-  H: 'Índice y medio horizontales juntos',
-  I: 'Solo meñique extendido',
-  J: 'Meñique extendido con movimiento en J',
-  K: 'Índice y medio en V con pulgar entre ellos',
-  L: 'Índice arriba, pulgar extendido (forma L)',
-  M: 'Pulgar bajo tres dedos doblados',
-  N: 'Pulgar bajo dos dedos doblados',
-  O: 'Todos los dedos curvados formando O',
-  P: 'Índice apunta hacia abajo',
-  Q: 'Índice y pulgar apuntan abajo',
-  R: 'Índice y medio cruzados',
-  S: 'Puño cerrado, pulgar sobre dedos',
-  T: 'Pulgar entre índice y medio',
-  U: 'Índice y medio juntos y verticales',
-  V: 'Índice y medio en V separados',
-  W: 'Índice, medio y anular extendidos',
-  X: 'Índice curvado como gancho',
-  Y: 'Pulgar y meñique extendidos',
-  Z: 'Índice extendido, traza Z en el aire',
-  '0': 'Dedos curvados formando O',
-  '1': 'Solo índice extendido hacia arriba',
-  '2': 'Índice y medio en V',
-  '3': 'Índice, medio y anular extendidos',
-  '4': 'Cuatro dedos extendidos sin pulgar',
-  '5': 'Todos los dedos extendidos',
+
+  HOLA:
+    'Palma abierta con los dedos separados.',
+
+  'ADIÓS':
+    'Índice y medio extendidos formando una V.',
+
+  'BUENOS DÍAS':
+    'Puño cerrado con pulgar claramente hacia arriba.',
+
+  GRACIAS:
+    'Palma abierta con los dedos juntos.',
+
+  'POR FAVOR':
+    'Pulgar y meñique extendidos.',
+
+  PERMISO:
+    'Índice y medio juntos apuntando hacia arriba.',
+
+  'NO ENTIENDO':
+    'Índice doblado en forma de gancho.',
+
+  SI:
+    'Puño completamente cerrado.',
+
+  NO:
+    'Sólo el índice extendido.',
+
+  BIEN:
+    'Pulgar arriba corto.',
+
+  AYUDA:
+    'Índice y meñique extendidos.'
 };
 
 const HAND_CONNECTIONS = [
@@ -281,7 +282,14 @@ function App() {
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'es-ES'; u.rate = 0.9;
-    const esVoice = window.speechSynthesis.getVoices().find(v => v.lang.startsWith('es'));
+    const esVoice =
+  window.speechSynthesis
+    .getVoices()
+    .find(v => v.lang === 'es-MX')
+  ||
+  window.speechSynthesis
+    .getVoices()
+    .find(v => v.lang.includes('es'));
     if (esVoice) u.voice = esVoice;
     u.onstart = () => setIsSpeaking(true);
     u.onend = () => setIsSpeaking(false);
@@ -311,6 +319,12 @@ function App() {
 
       <main className="main">
         {error && <div className="error-banner">⚠️ {error}</div>}
+        <div className="warning-box">
+  <strong>Importante:</strong> La detección depende de la calidad de la
+  cámara, iluminación, posición de la mano, velocidad de movimiento,
+  visibilidad de los dedos y rendimiento del dispositivo.
+  Los resultados pueden variar y no representan una traducción perfecta.
+</div>
 
         {showGuide && (
           <div className="guide-panel">
@@ -319,7 +333,7 @@ function App() {
               {Object.entries(LSP_GUIDE).map(([letter, desc]) => (
                 <div key={letter} className="guide-item" onClick={() => {
                   const u = new SpeechSynthesisUtterance(letter);
-                  u.lang = 'es-ES';
+                  u.lang = 'es-MX';
                   window.speechSynthesis.speak(u);
                 }}>
                   <span className="guide-letter">{letter}</span>
@@ -360,7 +374,7 @@ function App() {
               </button>
               <label className="auto-toggle">
                 <input type="checkbox" checked={autoAdd} onChange={e => setAutoAdd(e.target.checked)} />
-                <span>Auto-agregar letras/frases</span>
+                <span>Auto-agregar señas detectadas</span>
               </label>
             </div>
           </div>
@@ -390,14 +404,14 @@ function App() {
                     gestureBuffer.confirmLetter(currentLetter);
                   }
                 }} disabled={!currentLetter}>
-                  + Agregar letra
+                  + Agregar seña
                 </button>
               )}
             </div>
 
             {history.length > 0 && (
               <div className="history-card">
-                <span className="history-label">Últimas letras/palabras</span>
+                <span className="history-label">Historial de señas</span>
                 <div className="history-chips">
                   {history.slice(-10).map((l, i) => <span key={i} className="history-chip">{l}</span>)}
                 </div>
@@ -410,7 +424,7 @@ function App() {
                 <span className="char-count">{composedText.length} chars</span>
               </div>
               <div className="text-display">
-                {composedText || <span className="text-placeholder">Las letras/frases aparecerán aquí...</span>}
+                {composedText || <span className="text-placeholder">Las señas detectadas aparecerán aquí...</span>}
               </div>
               <div className="text-actions">
                 <button className="btn-action" onClick={() => setComposedText(p => p + ' ')}>⎵ Espacio</button>
@@ -422,7 +436,7 @@ function App() {
             <button className={`btn-speak ${isSpeaking ? 'speaking' : ''}`} onClick={handleSpeak} disabled={!composedText.trim() || isSpeaking}>
               {isSpeaking ? <><span className="speak-wave">〜</span>Reproduciendo...</> : <>🔊 Escuchar en voz alta</>}
             </button>
-            <p className="tts-note">Voz en español neutro · Web Speech API</p>
+            <p className="tts-note">Voz español latino · Web Speech API</p>
           </div>
         </div>
       </main>
