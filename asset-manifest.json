@@ -1,17 +1,17 @@
 {
   "files": {
-    "main.css": "/traductor-de-se-as/static/css/main.5969110a.css",
-    "main.js": "/traductor-de-se-as/static/js/main.6ab2b178.js",
+    "main.css": "/traductor-de-se-as/static/css/main.30e1faed.css",
+    "main.js": "/traductor-de-se-as/static/js/main.9941fd60.js",
     "static/js/527.f7162459.chunk.js": "/traductor-de-se-as/static/js/527.f7162459.chunk.js",
     "static/js/910.b0796531.chunk.js": "/traductor-de-se-as/static/js/910.b0796531.chunk.js",
     "index.html": "/traductor-de-se-as/index.html",
-    "main.5969110a.css.map": "/traductor-de-se-as/static/css/main.5969110a.css.map",
-    "main.6ab2b178.js.map": "/traductor-de-se-as/static/js/main.6ab2b178.js.map",
+    "main.30e1faed.css.map": "/traductor-de-se-as/static/css/main.30e1faed.css.map",
+    "main.9941fd60.js.map": "/traductor-de-se-as/static/js/main.9941fd60.js.map",
     "527.f7162459.chunk.js.map": "/traductor-de-se-as/static/js/527.f7162459.chunk.js.map",
     "910.b0796531.chunk.js.map": "/traductor-de-se-as/static/js/910.b0796531.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.5969110a.css",
-    "static/js/main.6ab2b178.js"
+    "static/css/main.30e1faed.css",
+    "static/js/main.9941fd60.js"
   ]
 }
