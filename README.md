@@ -6,8 +6,6 @@ Traductor de Lengua de Señas Paraguaya (LSPY) a texto y sonido en tiempo real, 
 
 - 📷 **Detección en tiempo real** usando MediaPipe Hands (Google)
 - 🖐️ **Visualización de landmarks** — 21 puntos de la mano sobre la cámara
-- 🔤 **Alfabeto dactilológico LSPY** (A-Z) con clasificador geométrico
-- 🔢 **Números 0-9**
 - 📝 **Compositor de texto** — deletrea palabras y frases
 - 🔊 **Síntesis de voz** en español neutro (Web Speech API)
 - 📖 **Guía integrada** con descripción de cada seña
@@ -95,7 +93,6 @@ if (f.indexExtended && !f.middleExtended && condicion_especial) {
 ## ⚠️ Limitaciones conocidas
 
 - El clasificador geométrico no distingue algunas señas muy similares (ej: A vs S, U vs V dependiendo del ángulo)
-- Gestos con movimiento (J, Z) se detectan por posición estática aproximada
 - Requiere buena iluminación para mejor rendimiento
 - Mejor con mano derecha
 - No reconoce palabras completas directamente — se deletrea letra por letra
