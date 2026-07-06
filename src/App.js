@@ -360,7 +360,7 @@ function App() {
               </button>
               <label className="auto-toggle">
                 <input type="checkbox" checked={autoAdd} onChange={e => setAutoAdd(e.target.checked)} />
-                <span>Auto-agregar letras</span>
+                <span>Auto-agregar letras/frases</span>
               </label>
             </div>
           </div>
@@ -410,7 +410,7 @@ function App() {
                 <span className="char-count">{composedText.length} chars</span>
               </div>
               <div className="text-display">
-                {composedText || <span className="text-placeholder">Las letras aparecerán aquí...</span>}
+                {composedText || <span className="text-placeholder">Las letras/frases aparecerán aquí...</span>}
               </div>
               <div className="text-actions">
                 <button className="btn-action" onClick={() => setComposedText(p => p + ' ')}>⎵ Espacio</button>
